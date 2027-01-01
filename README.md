@@ -138,3 +138,7 @@ Tests: `node --test "test/**/*.test.ts" "test/**/*.test.mjs"` (the audio ones ne
   mishears names, so listen before re-recording.
 - The server only answers this machine, and only its own page may change anything.
 - A fresh film is flagged for a missing `audio/mix.m4a` until its first draft is made.
+
+## License
+
+MIT; see `LICENSE`. The Open Sauce fonts in `kit/template/assets/fonts/` are under the SIL Open Font License.

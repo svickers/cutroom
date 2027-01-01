@@ -3,5 +3,6 @@
   "version": "0.2.0",
   "description": "Make and review HyperFrames films: a local page with a scrubbable timeline, range notes, automatic checks and audio takes, plus the scaffold and voice, music and mix steps behind it.",
   "author": { "name": "Scott Vickers" },
+  "license": "MIT",
   "keywords": ["video", "hyperframes", "review", "voiceover"]
 }
