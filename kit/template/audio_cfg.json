@@ -1,0 +1,11 @@
+{
+ "lead_in": 1.0,
+ "gap": { "default": 0.4 },
+ "chapter_gap": 1.0,
+ "tail": 5.0,
+ "fade": 3.0,
+ "vo_db": 0,
+ "music_db": -6,
+ "duck_db": -9,
+ "target_bpm": 116
+}

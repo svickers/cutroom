@@ -1,0 +1,15 @@
+#!/bin/bash
+# cutroom: the command in front of the review page and the film pipeline. See cli.ts.
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do dir="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; [[ "$src" != /* ]] && src="$dir/$src"; done
+root="$(cd -P "$(dirname "$src")/.." && pwd)"
+if ! command -v node >/dev/null 2>&1; then
+  if [ "$1" = "setup" ]; then exec bash "$root/setup.sh" "${@:2}"; fi
+  echo "cutroom needs Node 24 or newer, and node was not found. Run: bash \"$root/setup.sh\"" >&2; exit 127
+fi
+major="$(node -p 'process.versions.node.split(".")[0]')"
+if [ "$major" -lt 24 ]; then
+  if [ "$1" = "setup" ]; then exec bash "$root/setup.sh" "${@:2}"; fi
+  echo "cutroom needs Node 24 or newer (found $(node -v)). Run: bash \"$root/setup.sh\"" >&2; exit 1
+fi
+exec node "$root/cli.ts" "$@"

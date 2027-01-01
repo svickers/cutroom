@@ -1,0 +1,8 @@
+build/
+renders/
+audio/*.wav
+.hyperframes/artifacts/
+.hyperframes/preview/
+.thumbnails/
+review/frames/_live_*
+review/peaks.json

@@ -1,0 +1,14 @@
+{
+  "name": "cutroom",
+  "description": "Cutroom: make and review HyperFrames films with Claude Code.",
+  "owner": {
+    "name": "Scott Vickers"
+  },
+  "plugins": [
+    {
+      "name": "cutroom",
+      "source": "./",
+      "description": "Make and review HyperFrames films: a local review page, range notes handed to Claude, checks, audio takes, and a one-step way to start a film in any folder."
+    }
+  ]
+}

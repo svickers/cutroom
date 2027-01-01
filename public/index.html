@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutroom</title>
+  <link rel="stylesheet" href="/_c/app.css">
+  <script src="/_c/app.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <div class="brand"><span class="mark"></span><b>cutroom</b><span id="film-name" class="dim"></span></div>
+    <nav id="views" role="tablist"></nav>
+    <div id="stage-strip"></div>
+    <div class="actions">
+      <button id="btn-check" class="btn">Check</button>
+      <button id="btn-send" class="btn primary">Send notes</button>
+    </div>
+  </header>
+  <div id="next" class="next"></div>
+
+  <main id="view-review" class="view">
+    <section id="stage"><div id="frame-wrap"><iframe id="film" title="Film preview" allow="autoplay"></iframe></div></section>
+    <aside id="side">
+      <div id="composer"></div>
+      <div class="side-tabs" role="tablist">
+        <button data-list="notes" class="on">Notes <span id="n-notes" class="count"></span></button>
+        <button data-list="flags">Flags <span id="n-flags" class="count"></span></button>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <section id="timeline">
+      <div id="cc" class="cc" hidden><span id="cc-id" class="lid"></span><span id="cc-text"></span></div>
+      <div class="transport">
+        <button id="btn-play" class="btn icon" title="Play or pause (Space)">▶</button>
+        <span id="clock" class="clock">0:00.0</span><span class="dim">/</span><span id="dur" class="clock dim">0:00.0</span>
+        <button id="btn-note" class="btn" title="Note at the playhead (N)">+ Note here</button>
+        <label class="loop"><input type="checkbox" id="loop"> Loop selection</label>
+        <span class="grow"></span>
+        <span id="sel-info" class="dim"></span>
+        <button id="btn-cc" class="btn" title="Show the spoken line under the film (C)">CC</button>
+        <span class="vol"><button id="btn-mute" class="btn icon" title="Mute (M)">🔊</button><input id="vol" type="range" min="0" max="100" value="100" title="Volume" aria-label="Volume"></span>
+        <label class="zoom">Zoom <input id="zoom" type="range" min="0" max="100" value="0"></label>
+      </div>
+      <div class="tl">
+        <div class="tl-labels"><div class="ruler-pad"></div><div>Scenes</div><div>Voice</div><div class="tall">Sound</div><div>Flags</div><div>Notes</div></div>
+        <div id="tl-scroll" class="tl-scroll"><div id="tl-inner" class="tl-inner">
+          <div id="ruler" class="ruler"></div>
+          <div id="lane-scenes" class="lane"></div>
+          <div id="lane-voice" class="lane"></div>
+          <div id="lane-sound" class="lane tall"><canvas id="wave"></canvas></div>
+          <div id="lane-flags" class="lane"></div>
+          <div id="lane-notes" class="lane"></div>
+          <div id="selection" class="selection" hidden></div>
+          <div id="playhead" class="playhead"></div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-board" class="view page" hidden></main>
+  <main id="view-styles" class="view page" hidden></main>
+  <main id="view-audio" class="view page" hidden></main>
+
+  <div id="job" class="job" hidden>
+    <div class="job-head"><b id="job-name"></b><span id="job-status" class="dim"></span><span class="grow"></span><button id="job-cancel" class="btn small">Cancel</button><button id="job-close" class="btn small">Hide</button></div>
+    <pre id="job-log"></pre>
+  </div>
+  <dialog id="ask"><p id="ask-text"></p><div class="row"><button id="ask-no" class="btn">Cancel</button><button id="ask-yes" class="btn primary">Go ahead</button></div></dialog>
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<template>
+  <style>
+    /* shared:start */
+/* Source of truth for the shared look; copied into each scene's style block by the kit's inline_css.mjs. */
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 400; src: url('assets/fonts/OpenSauceSans-Regular.ttf'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 700; src: url('assets/fonts/OpenSauceSans-Bold.ttf'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 800; src: url('assets/fonts/OpenSauceSans-ExtraBold.ttf'); }
+@font-face { font-family: 'Open Sauce One'; font-weight: 400; src: url('assets/fonts/OpenSauceOne-Regular.ttf'); }
+@font-face { font-family: 'Open Sauce One'; font-weight: 600; src: url('assets/fonts/OpenSauceOne-SemiBold.ttf'); }
+@font-face { font-family: 'Open Sauce One'; font-weight: 700; src: url('assets/fonts/OpenSauceOne-Bold.ttf'); }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: 'Open Sauce One', sans-serif; color: #161A22;
+  background-color: #F6F6F2; }
+.stage { position: absolute; inset: 0; }
+/* The frame is the 1080x1160 content box: 95 px down in 4:5, 170 px down in 9:16 (FILM.layout), so it sits
+   inside the Reels text band (168-1330 px). Below it, 9:16 shows only the background. */
+.frame { position: absolute; left: 0; top: 95px; width: 1080px; height: 1160px; }
+.title { position: absolute; left: 90px; right: 90px; top: 380px; font: 800 96px/1.05 'Open Sauce Sans', sans-serif; letter-spacing: -0.02em; }
+.rule { position: absolute; left: 90px; top: 600px; width: 900px; height: 10px; border-radius: 5px; background: #f2a33a; transform-origin: 0 50%; }
+.sub { position: absolute; left: 90px; right: 90px; top: 640px; font: 600 44px/1.25 'Open Sauce One', sans-serif; color: #3A404B; }
+    /* shared:end */
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1350">
+    <div id="intro-stage" class="clip stage" data-stage data-start="0" data-duration="10">
+      <div class="frame">
+        <div id="in-title" class="title">Title goes here</div>
+        <div id="in-rule" class="rule"></div>
+        <div id="in-sub" class="sub">A placeholder scene. Replace it with the first real one.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const B = window.FILM, ID = 'intro';
+      B.layout(document.getElementById('intro-stage'));
+      // scene-local time of a line, or of a word in it
+      const at = (line, word, which) => B.at(ID, line, word, which);
+      const tl = gsap.timeline({ paused: true });
+      // the title is on screen from frame 0 (the thumbnail); the rule draws across the whole scene
+      tl.fromTo('#in-rule', { scaleX: 0 }, { scaleX: 1, duration: B.len(ID), ease: 'none' }, 0);
+      tl.fromTo('#in-sub', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, at('l02'));
+      tl.fromTo('#in-title', { scale: 1 }, { scale: 1.03, transformOrigin: '0 50%', duration: 0.3, ease: 'power2.out', yoyo: true, repeat: 1 }, at('l02', 'ends'));
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
